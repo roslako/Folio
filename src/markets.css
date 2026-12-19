@@ -1,0 +1,1024 @@
+/* Investment workspace */
+.security-logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: contain;
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: middle;
+  background: var(--soft);
+}
+.security-logo.glyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  background: var(--tint);
+}
+.mk-ticker,
+.mk-share {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+.mk-ticker .security-logo {
+  width: 22px;
+  height: 22px;
+}
+.folio-simple {
+  --rising: var(--good);
+  --falling: var(--bad);
+  --faint: var(--bg);
+  --spacing: clamp(18px, 2.15vw, 28px);
+  --frame: min(1216px, 92%);
+  background: var(--bg);
+}
+.folio-simple .fs-header > div {
+  max-width: none;
+  width: var(--frame);
+  height: 72px;
+  gap: clamp(22px, 4vw, 64px);
+  justify-content: flex-start;
+  padding: 0;
+}
+.mk-brand {
+  flex-shrink: 0;
+}
+.mk-brand .logo {
+  font-size: 1.65rem;
+}
+.mk-brand .logo svg {
+  width: 31px;
+  height: 31px;
+}
+.fs-navigation {
+  gap: clamp(6px, 1.2vw, 22px);
+  height: 100%;
+}
+.fs-navigation > button,
+.fs-navigation summary {
+  font-weight: 500;
+  height: 100%;
+  padding: 0 8px;
+  border-radius: 0;
+  display: flex;
+  position: relative;
+  align-items: center;
+  gap: 5px;
+}
+.fs-navigation > button:hover,
+.fs-navigation details summary:hover,
+.fs-navigation button[aria-current] {
+  background: transparent;
+  color: var(--ink);
+}
+.fs-navigation > button[aria-current]:after {
+  content: '';
+  position: absolute;
+  height: 2px;
+  bottom: 0;
+  left: 6px;
+  right: 6px;
+  background: var(--ink);
+  border-radius: 3px 3px 0 0;
+}
+.fs-navigation details {
+  height: 100%;
+}
+.fs-navigation details > div {
+  right: auto;
+  left: 0;
+  top: calc(100% - 6px);
+  z-index: 22;
+}
+.mk-tools,
+.mk-tools button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+}
+.mk-tools {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.mk-tools button {
+  min-width: 36px;
+  min-height: 36px;
+  border-radius: 10px;
+}
+.mk-tools button:hover {
+  background: var(--soft);
+  color: var(--ink);
+}
+.mk-tools .mk-jump {
+  padding: 0 14px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-weight: 550;
+  margin-right: 8px;
+}
+.mk-tools .mk-jump:hover {
+  background: var(--soft);
+  color: var(--ink);
+}
+.mk-main {
+  width: var(--frame);
+  margin: 0 auto;
+  padding: clamp(20px, 3.5vh, 38px) 0 52px;
+}
+.mk-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(333px, 32%, 396px);
+  grid-template-rows: auto 1fr;
+  grid-template-areas: 'chart watch' 'plan watch';
+  gap: 20px 22px;
+  align-items: start;
+}
+.mk-surface,
+.mk-plan .folio-sheet,
+.mk-plan .pl-card {
+  border-radius: 15px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  box-shadow: none;
+  min-width: 0;
+}
+.mk-chart {
+  grid-area: chart;
+  padding: var(--spacing) var(--spacing) 20px;
+}
+.mk-top,
+.mk-picker,
+.mk-quote,
+.mk-quote > div,
+.mk-heading,
+.mk-return > span,
+.mk-foot,
+.mk-market-time {
+  display: flex;
+  align-items: center;
+}
+.mk-top,
+.mk-heading,
+.mk-foot {
+  justify-content: space-between;
+  gap: 12px;
+}
+.mk-picker {
+  position: relative;
+  cursor: pointer;
+  gap: 10px;
+  min-width: 0;
+  border-radius: 8px;
+}
+.mk-picker:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 5px;
+}
+.mk-picker select {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+.mk-picker:hover b {
+  color: var(--accent);
+}
+.mk-picker .security-logo {
+  width: 40px;
+  height: 40px;
+}
+.mk-picker > span:not(.security-logo) {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  min-width: 0;
+}
+.mk-picker b {
+  line-height: 1.28;
+  font-size: 1.19rem;
+  font-weight: 660;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+}
+.mk-picker span span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--muted);
+  font-size: 0.89rem;
+}
+.mk-picker > svg {
+  color: var(--muted);
+}
+.mk-ranges {
+  display: flex;
+  gap: 3px;
+  padding: 3px 0;
+  flex-shrink: 0;
+}
+.mk-ranges button {
+  font-size: 0.81rem;
+  border-radius: 8px;
+  min-width: clamp(35px, 3.3vw, 46px);
+  height: 30px;
+  white-space: nowrap;
+  color: var(--muted);
+  font-weight: 530;
+}
+.mk-ranges button:hover {
+  color: var(--ink);
+  background: var(--soft);
+}
+.mk-ranges button[aria-pressed='true'] {
+  color: var(--ink);
+  background: var(--soft);
+  font-weight: 650;
+}
+.mk-quote {
+  margin-top: 16px;
+  gap: 12px 21px;
+  flex-wrap: wrap;
+  min-height: 52px;
+}
+.mk-quote > div:first-child {
+  align-items: baseline;
+  gap: 9px;
+}
+.mk-quote strong {
+  font-size: clamp(2rem, 3.25vw, 2.8rem);
+  letter-spacing: -0.045em;
+  line-height: 1.12;
+  font-weight: 640;
+}
+.mk-unit,
+.mk-return small,
+.mk-market-time,
+.mk-foot,
+.mk-name small {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+.mk-unit {
+  font-weight: 530;
+}
+.mk-up {
+  color: var(--rising);
+}
+.mk-down {
+  color: var(--falling);
+}
+.mk-flat {
+  color: var(--muted);
+}
+.mk-return {
+  gap: 9px;
+  font-size: 0.91rem;
+}
+.mk-return > span {
+  font-weight: 600;
+  gap: 6px;
+}
+.mk-return b {
+  font-weight: 530;
+}
+.mk-plot {
+  height: clamp(202px, 27vh, 276px);
+  margin: 17px 0 0;
+  position: relative;
+  touch-action: pan-y;
+  cursor: crosshair;
+  color: var(--chart);
+  user-select: none;
+}
+.mk-plot:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+.mk-plot text {
+  fill: var(--muted);
+  font-size: 11.5px;
+}
+.mk-cursor {
+  position: absolute;
+  top: -9px;
+  transform: translateX(-50%);
+  padding: 5px 10px;
+  pointer-events: none;
+  background: var(--ink);
+  color: var(--panel);
+  font-size: 12px;
+  line-height: 16px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+.mk-market-time {
+  margin-top: 13px;
+  gap: 7px;
+  font-size: 0.77rem;
+  min-height: 19px;
+}
+.mk-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--muted);
+  border-radius: 50%;
+  opacity: 0.72;
+}
+.mk-live .mk-dot {
+  background: var(--rising);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--rising) 12%, transparent);
+  opacity: 1;
+}
+.mk-watch {
+  grid-area: watch;
+  padding: 0 12px 0;
+  position: sticky;
+  top: 14px;
+}
+.mk-heading {
+  padding: 22px 12px 17px;
+}
+.mk-heading h2,
+.mk-plan .folio-sheet h1 {
+  font-size: 1.14rem;
+  letter-spacing: -0.02em;
+  font-weight: 650;
+}
+.mk-heading button,
+.mk-foot button {
+  color: var(--muted);
+  font-size: 0.8rem;
+  min-height: 27px;
+}
+.mk-heading button:hover,
+.mk-foot button {
+  color: var(--accent);
+}
+.mk-list {
+  display: grid;
+  gap: 1px;
+}
+.mk-row {
+  display: grid;
+  position: relative;
+  grid-template-columns: 36px minmax(0, 1fr) minmax(44px, 23%) minmax(65px, auto);
+  align-items: center;
+  column-gap: 11px;
+  width: 100%;
+  min-height: clamp(69px, 8.8vh, 83px);
+  text-align: left;
+  padding: 9px 12px;
+  border-radius: 10px;
+  line-height: 1.35;
+}
+.mk-row:hover {
+  background: var(--soft);
+}
+.mk-row[aria-pressed='true'] {
+  background: var(--soft);
+}
+.mk-row[aria-pressed='true'] .mk-name b {
+  color: var(--accent);
+}
+.mk-name,
+.mk-end {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.mk-name b,
+.mk-end b {
+  font-weight: 625;
+  font-size: 0.96rem;
+  letter-spacing: -0.01em;
+}
+.mk-name small {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 0.755rem;
+}
+.mk-mini {
+  width: 100%;
+  height: 33px;
+  overflow: visible;
+}
+.mk-end {
+  text-align: right;
+}
+.mk-end small {
+  font-weight: 540;
+  font-size: 0.81rem;
+}
+.mk-caution {
+  width: 5px;
+  height: 5px;
+  position: absolute;
+  right: 4px;
+  top: 32%;
+  background: var(--amber);
+  border-radius: 50%;
+}
+.mk-foot {
+  border-top: 1px solid var(--line);
+  font-size: 0.755rem;
+  margin: 10px 12px 0;
+  padding: 14px 0 16px;
+  min-height: 51px;
+}
+.mk-plan {
+  grid-area: plan;
+  min-width: 0;
+  scroll-margin-top: 20px;
+}
+.mk-plan .folio-sheet {
+  padding: 22px var(--spacing) 24px;
+}
+.mk-plan .fs-between button {
+  font-size: 0.865rem;
+}
+.mk-inputs {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: end;
+  gap: 16px;
+  margin-top: 17px;
+}
+.mk-inputs :is(.fs-link, .fs-settings) {
+  grid-column: 1/-1;
+}
+.mk-inputs label {
+  font-size: 0.855rem;
+  gap: 6px;
+  color: var(--muted);
+  font-weight: 500;
+}
+.mk-inputs .fs-large input,
+.mk-inputs input {
+  font-size: 1rem;
+  font-weight: 500;
+  min-height: 46px;
+  padding: 10px 12px;
+  line-height: 1.45;
+}
+.mk-inputs .fs-large input::placeholder {
+  font-size: 1rem;
+}
+.mk-inputs > .fs-link {
+  font-size: 0.845rem;
+}
+.mk-quick {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 16px;
+  align-items: start;
+}
+.mk-quick .fs-between,
+.mk-quick .fs-muted,
+.mk-quick .fs-warn {
+  grid-column: 1/-1;
+}
+.mk-quick .fs-cta {
+  margin: 44px 0 0;
+  min-height: 46px;
+  padding: 11px 20px;
+  font-size: 0.93rem;
+}
+.mk-quick .fs-muted {
+  text-align: left;
+  font-size: 0.79rem;
+  margin-top: 4px;
+}
+.mk-plan .fs-numbers {
+  gap: 0;
+  margin: 18px 0 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.mk-plan .fs-numbers > div {
+  border-radius: 0;
+  background: none;
+  padding: 0 clamp(8px, 2vw, 22px);
+  border-right: 1px solid var(--line);
+  display: block;
+}
+.mk-plan .fs-numbers > div:first-child {
+  padding-left: 0;
+}
+.mk-plan .fs-numbers > div:last-child {
+  border: 0;
+  padding-right: 0;
+}
+.mk-plan .fs-numbers b {
+  font-size: clamp(1rem, 1.65vw, 1.37rem);
+  font-weight: 610;
+  line-height: 1.26;
+  letter-spacing: -0.025em;
+}
+.mk-plan .fs-numbers small {
+  font-size: 0.845rem;
+}
+.mk-plan .fs-title {
+  padding: 17px 0 0;
+  margin-top: 18px;
+  border-top: 1px solid var(--line);
+  border-bottom: 0;
+}
+.mk-plan .fs-title h2 {
+  font-size: 0.975rem;
+}
+.mk-plan .fs-muted,
+.mk-plan .fs-title small,
+.mk-plan .fs-order small,
+.mk-plan .fs-status small {
+  font-size: 0.8rem;
+}
+.mk-plan .fs-order {
+  padding-top: 12px;
+}
+.mk-share {
+  gap: 12px;
+}
+.mk-share span span {
+  font-size: 0.86rem;
+  color: var(--muted);
+  margin-left: 4px;
+}
+.mk-plan .fs-order b {
+  font-size: 1rem;
+}
+.mk-plan .fs-order button {
+  background: var(--action);
+  color: var(--on-action);
+  font-weight: 560;
+  padding: 8px 17px;
+  border-radius: 9px;
+  margin-left: 12px;
+  min-height: 39px;
+  font-size: 0.89rem;
+}
+.mk-plan .fs-order button:hover {
+  background: var(--action-hover);
+  text-decoration: none;
+}
+.mk-plan .fs-status {
+  margin-top: 15px;
+  background: var(--faint);
+  padding: 11px 14px;
+  border-radius: 10px;
+}
+.mk-plan .fs-status b {
+  font-size: 0.88rem;
+}
+.mk-plan .fs-status small {
+  margin-top: 0;
+}
+.mk-plan .fs-links {
+  margin: 12px 0 -7px;
+}
+.mk-plan .fs-links button {
+  font-size: 0.85rem;
+}
+.mk-plan .fs-warn {
+  font-size: 0.835rem;
+  margin-top: 10px;
+  padding: 10px 12px;
+}
+@media (min-width: 1400px) {
+  .mk-grid {
+    grid-template-columns: minmax(0, 1fr) 395px;
+  }
+}
+@media (max-width: 1110px) {
+  .folio-simple {
+    --frame: 94%;
+  }
+  .mk-grid {
+    gap: 16px;
+    grid-template-columns: minmax(0, 1fr) 313px;
+  }
+  .mk-row {
+    padding: 9px 8px;
+    column-gap: 8px;
+    grid-template-columns: 33px minmax(0, 1fr) minmax(36px, 21%) 65px;
+  }
+  .mk-row img {
+    width: 33px;
+    height: 33px;
+  }
+  .mk-picker > span:not(.security-logo) {
+    flex-direction: column;
+    gap: 1px;
+    align-items: flex-start;
+  }
+  .mk-picker span span {
+    font-size: 0.75rem;
+    max-width: 100%;
+  }
+  .mk-inputs,
+  .mk-quick {
+    column-gap: 10px;
+  }
+  .mk-quick .fs-cta {
+    padding: 10px 14px;
+  }
+  .mk-plan .fs-numbers > div {
+    padding: 0 10px;
+  }
+  .mk-heading {
+    padding: 16px 9px 12px;
+  }
+  .mk-watch {
+    padding: 0 9px;
+  }
+  .mk-tools .mk-jump {
+    margin-right: 0;
+  }
+}
+@media (max-width: 935px) {
+  .mk-grid {
+    grid-template-columns: minmax(0, 1fr) 286px;
+    gap: 14px;
+  }
+  .mk-picker {
+    gap: 5px;
+  }
+  .mk-picker .security-logo {
+    width: 32px;
+    height: 32px;
+  }
+  .mk-top {
+    gap: 8px;
+  }
+  .mk-ranges button {
+    min-width: 32px;
+    font-size: 0.77rem;
+  }
+  .mk-quote {
+    gap: 8px 12px;
+  }
+  .mk-name small {
+    font-size: 0.7rem;
+  }
+  .mk-row {
+    column-gap: 7px;
+  }
+  .mk-quick {
+    display: block;
+  }
+  .mk-quick .fs-cta {
+    margin-top: 10px;
+  }
+  .mk-plan .fs-order button {
+    margin-left: 0;
+  }
+  .mk-plan .fs-numbers b {
+    font-size: 0.97rem;
+  }
+  .mk-plan .fs-numbers small {
+    font-size: 0.79rem;
+  }
+  .mk-share span span {
+    display: none;
+  }
+  .mk-plan .fs-status small {
+    font-size: 0.74rem;
+  }
+}
+@media (max-width: 795px) {
+  .folio-simple {
+    --frame: min(94%, 680px);
+  }
+  .mk-grid {
+    grid-template-columns: 100%;
+    grid-template-areas: 'chart' 'plan' 'watch';
+    grid-template-rows: auto auto auto;
+  }
+  .mk-watch {
+    position: static;
+  }
+  .mk-row {
+    grid-template-columns: 36px minmax(0, 1fr) 25% 25%;
+    column-gap: 12px;
+    padding: 10px 12px;
+  }
+  .mk-name small {
+    font-size: 0.8rem;
+  }
+  .mk-row img {
+    width: 36px;
+    height: 36px;
+  }
+  .mk-heading {
+    padding: 18px 14px 10px;
+  }
+  .mk-tools .mk-jump {
+    display: none;
+  }
+  .mk-ranges button {
+    min-width: 38px;
+  }
+  .mk-picker .security-logo {
+    width: 37px;
+    height: 37px;
+  }
+  .mk-plot {
+    height: 210px;
+  }
+  .mk-plan .fs-numbers b {
+    font-size: 1.1rem;
+  }
+}
+@media (max-width: 600px) {
+  .folio-simple .fs-header > div {
+    gap: 10px;
+    height: 58px;
+  }
+  .fs-navigation {
+    gap: 2px;
+  }
+  .fs-navigation > button,
+  .fs-navigation summary {
+    padding: 0 6px;
+    font-size: 0.82rem;
+    gap: 2px;
+  }
+  .mk-brand .logo {
+    font-size: 1.25rem;
+  }
+  .mk-brand .logo svg {
+    width: 23px;
+    height: 23px;
+  }
+  .mk-tools {
+    gap: 1px;
+  }
+  .mk-tools button {
+    min-width: 30px;
+  }
+  .mk-tools button svg {
+    width: 17px;
+  }
+  .fs-navigation details > div {
+    right: -44px;
+    left: auto;
+  }
+  .mk-main {
+    padding-top: 14px;
+  }
+  .mk-chart,
+  .mk-plan .folio-sheet {
+    padding: 17px 16px;
+  }
+  .mk-surface,
+  .mk-plan .folio-sheet {
+    border-radius: 15px;
+  }
+  .mk-chart {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+  .mk-chart .mk-top,
+  .mk-chart-body {
+    display: contents;
+  }
+  .mk-picker {
+    align-self: flex-start;
+    gap: 8px;
+  }
+  .mk-picker > span:not(.security-logo) {
+    align-items: center;
+    flex-direction: row;
+    gap: 7px;
+  }
+  .mk-picker span span {
+    font-size: 0.84rem;
+  }
+  .mk-picker .security-logo {
+    width: 32px;
+    height: 32px;
+  }
+  .mk-picker b {
+    font-size: 1.08rem;
+  }
+  .mk-quote {
+    margin-top: 10px;
+    gap: 6px 12px;
+    min-height: 40px;
+  }
+  .mk-quote strong {
+    font-size: 1.88rem;
+  }
+  .mk-return b,
+  .mk-return small {
+    display: none;
+  }
+  .mk-return > span {
+    font-size: 0.84rem;
+  }
+  .mk-ranges {
+    order: 5;
+    margin-top: 12px;
+    align-self: stretch;
+  }
+  .mk-ranges button {
+    min-width: 0;
+    flex: 1;
+    height: 31px;
+    font-size: 0.84rem;
+  }
+  .mk-market-time {
+    font-size: 0.72rem;
+    margin-top: 6px;
+  }
+  .mk-plot {
+    height: 188px;
+    margin-top: 12px;
+  }
+  .mk-plot text {
+    font-size: 10.75px;
+  }
+  .mk-inputs {
+    gap: 13px 10px;
+  }
+  .mk-inputs .fs-weights {
+    grid-template-columns: 1fr 1fr;
+  }
+  .mk-plan .fs-numbers > div {
+    padding: 0 7px;
+  }
+  .mk-plan .fs-numbers b {
+    font-size: clamp(0.85rem, 3.75vw, 1.04rem);
+    margin-top: 3px;
+    overflow-wrap: anywhere;
+  }
+  .mk-plan .fs-numbers small {
+    font-size: 0.755rem;
+  }
+  .mk-plan .fs-order button {
+    margin-top: 3px;
+  }
+  .mk-plan .fs-status {
+    gap: 2px;
+  }
+  .mk-plan .fs-links button {
+    font-size: 0.8rem;
+  }
+  .mk-quick .fs-muted {
+    font-size: 0.74rem;
+  }
+  .mk-share span span {
+    display: inline;
+    font-size: 0.78rem;
+  }
+  .mk-watch .mk-row {
+    grid-template-columns: 34px minmax(0, 1fr) 21% 22%;
+    gap: 8px;
+    padding-inline: 8px;
+  }
+  .mk-watch .mk-end b,
+  .mk-watch .mk-name b {
+    font-size: 0.88rem;
+  }
+  .mk-watch .mk-name small {
+    font-size: 0.72rem;
+  }
+  .mk-ticker {
+    font-size: 0.81rem;
+  }
+}
+@media (max-width: 394px) {
+  .folio-simple .fs-header > div {
+    gap: 4px;
+  }
+  .mk-tools button {
+    min-width: 26px;
+  }
+  .mk-tools button:last-child {
+    display: flex;
+  }
+  .mk-tools button:only-child {
+    display: flex;
+  }
+  .mk-brand .logo {
+    font-size: 1.12rem;
+  }
+  .fs-navigation > button,
+  .fs-navigation summary {
+    font-size: 0.79rem;
+    padding: 0 5px;
+  }
+  .mk-plan .fs-numbers {
+    grid-template-columns: 1fr;
+    gap: 7px;
+  }
+  .mk-plan .fs-numbers > div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 0;
+    border: 0;
+  }
+  .mk-plan .fs-numbers b {
+    font-size: 1rem;
+  }
+  .mk-share span span {
+    display: none;
+  }
+}
+.mk-shortcuts {
+  display: none;
+}
+.mk-neutral {
+  color: var(--muted);
+}
+.mk-ranges button:nth-child(2),
+.mk-ranges button:nth-child(3) {
+  padding-inline: 7px;
+}
+@media (max-width: 935px) {
+  .mk-ranges button:nth-child(2),
+  .mk-ranges button:nth-child(3) {
+    padding-inline: 3px;
+  }
+}
+@media (max-width: 795px) {
+  .mk-main {
+    padding-top: 12px;
+  }
+  .mk-grid {
+    grid-template-areas: 'shortcuts' 'chart' 'plan' 'watch';
+    grid-template-rows: auto auto auto auto;
+  }
+  .mk-shortcuts {
+    grid-area: shortcuts;
+    display: flex;
+    gap: 7px;
+    position: relative;
+    overflow-x: auto;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+    overscroll-behavior-x: contain;
+    padding: 2px 1px;
+    margin-bottom: -3px;
+  }
+  .mk-shortcuts::-webkit-scrollbar {
+    display: none;
+  }
+  .mk-shortcuts button {
+    white-space: nowrap;
+    flex-shrink: 0;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    border-radius: 22px;
+    font-size: 0.805rem;
+    font-weight: 570;
+    gap: 6px;
+    padding: 6px 11px 6px 6px;
+    scroll-snap-align: start;
+  }
+  .mk-shortcuts button[aria-pressed='true'] {
+    background: var(--tint);
+    color: var(--accent);
+    border-color: transparent;
+  }
+  .mk-shortcuts .security-logo {
+    width: 21px;
+    height: 21px;
+  }
+  .mk-shortcuts button:focus-visible {
+    outline-offset: -3px;
+  }
+  .mk-picker span span {
+    font-size: 0.82rem;
+  }
+}
+@media (max-width: 360px) {
+  .mk-tools button:last-child {
+    display: none;
+  }
+  .mk-brand .logo {
+    gap: 2px;
+  }
+  .mk-brand .logo svg {
+    width: 19px;
+    height: 19px;
+  }
+  .mk-ranges button {
+    font-size: 0.75rem;
+  }
+  .mk-quote .mk-return > span {
+    font-size: 0.77rem;
+    padding: 3px 6px;
+  }
+  .mk-quote {
+    gap: 5px;
+  }
+}

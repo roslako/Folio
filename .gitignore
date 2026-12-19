@@ -1,0 +1,23 @@
+# Generated prices, plans, caches, ledgers and local exports
+/data/
+/reports/
+/dist/
+*.sqlite*
+*.db
+*.csv
+*.log
+*.raw
+*.bak
+.env*
+*.pem
+*.key
+.venv/
+__pycache__/
+*.py[cod]
+.coverage
+.pytest_cache/
+.ruff_cache/
+node_modules/
+.DS_Store
+.idea/
+.vscode/
